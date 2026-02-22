@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+{% block title %}Create Your Capsule — TimeCapsule{% endblock %}
+{% block content %}
+
+<div class="create-sky">
+
+    <!-- Stars (sparse) -->
+    <div class="stars-layer" id="stars"></div>
+    <div class="moon-sm"></div>
+
+    <!-- ── Main Layout ── -->
+    <div class="capsule-layout">
+
+        <!-- ══ WOODEN SIDEBAR ══ -->
+        <nav class="wood-sidebar">
+            <div class="wood-top-grain"></div>
+
+            <div class="sidebar-brand">
+                <span class="sidebar-icon">⏳</span>
+                <span class="sidebar-title">TimeCapsule</span>
+            </div>
+
+            <div class="sidebar-steps">
+
+                <button class="step-btn active" data-step="letter">
+                    <span class="step-icon">✉</span>
+                    <span class="step-text">Letter</span>
+                    <span class="step-dot"></span>
+                </button>
+
+                <div class="step-connector"></div>
+
+                <button class="step-btn" data-step="picture">
+                    <span class="step-icon">🖼</span>
+                    <span class="step-text">Picture</span>
+                    <span class="step-dot"></span>
+                </button>
+
+                <div class="step-connector"></div>
+
+                <button class="step-btn" data-step="date">
+                    <span class="step-icon">📅</span>
+                    <span class="step-text">Open Date</span>
+                    <span class="step-dot"></span>
+                </button>
+
+                <div class="step-connector"></div>
+
+                <button class="step-btn" data-step="email">
+                    <span class="step-icon">📬</span>
+                    <span class="step-text">Your Email</span>
+                    <span class="step-dot"></span>
+                </button>
+
+            </div>
+
+            <div class="wood-bottom-grain"></div>
+        </nav>
+
+        <!-- ══ CONTENT BOARD ══ -->
+        <div class="content-board">
+
+            <form id="capsuleForm" action="/submit" method="POST" enctype="multipart/form-data">
+
+                <!-- ── STEP: LETTER ── -->
+                <div class="step-panel active" id="panel-letter">
+                    <div class="panel-header">
+                        <h2>Write to your future self</h2>
+                        <p>This letter will be sealed until your chosen date arrives.</p>
+                    </div>
+
+                    <!-- Vintage paper -->
+                    <div class="paper-wrap">
+                        <div class="paper-holes">
+                            <div class="hole"></div>
+                            <div class="hole"></div>
+                            <div class="hole"></div>
+                        </div>
+                        <div class="paper-body">
+                            <div class="paper-lines-bg"></div>
+                            <textarea
+                                name="letter"
+                                id="letterText"
+                                class="paper-textarea"
+                                placeholder="Dear future me,&#10;&#10;I am writing this on a quiet night, watching the stars...&#10;"
+                                required
+                            ></textarea>
+                            <div class="paper-footer">
+                                <span class="paper-date" id="paperDate"></span>
+                                <span class="char-count"><span id="charNum">0</span> words</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-next" onclick="goStep('picture')">
+                        Continue <span>→</span>
+                    </button>
+                </div>
+
+                <!-- ── STEP: PICTURE ── -->
+                <div class="step-panel" id="panel-picture">
+                    <div class="panel-header">
+                        <h2>Add a memory</h2>
+                        <p>A picture from today — for your future eyes only.</p>
+                    </div>
+
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" name="image" id="imageInput" accept="image/*" hidden>
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <div class="upload-icon">🌄</div>
+                            <p>Drop an image here or <span class="upload-link" onclick="document.getElementById('imageInput').click()">browse</span></p>
+                            <small>Optional · JPG, PNG, WEBP · Max 16MB</small>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display:none;">
+                            <img id="previewImg" src="" alt="preview"/>
+                            <button type="button" class="remove-img" onclick="removeImage()">✕ Remove</button>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-back" onclick="goStep('letter')">← Back</button>
+                        <button type="button" class="btn-next" onclick="goStep('date')">Continue <span>→</span></button>
+                    </div>
+                </div>
+
+                <!-- ── STEP: DATE ── -->
+                <div class="step-panel" id="panel-date">
+                    <div class="panel-header">
+                        <h2>When shall we open it?</h2>
+                        <p>Choose how long your capsule stays sealed.</p>
+                    </div>
+
+                    <input type="hidden" name="open_date" id="openDateInput">
+
+                    <div class="date-options">
+                        <button type="button" class="date-pill" onclick="setDate(5, this)">
+                            <span class="date-pill-num">5</span>
+                            <span class="date-pill-label">years</span>
+                        </button>
+                        <button type="button" class="date-pill" onclick="setDate(10, this)">
+                            <span class="date-pill-num">10</span>
+                            <span class="date-pill-label">years</span>
+                        </button>
+                        <button type="button" class="date-pill date-pill-custom" onclick="toggleCustomDate(this)">
+                            <span class="date-pill-num">📅</span>
+                            <span class="date-pill-label">custom</span>
+                        </button>
+                    </div>
+
+                    <div class="custom-date-wrap" id="customDateWrap" style="display:none;">
+                        <input type="date" id="customDatePicker" class="date-picker"
+                            onchange="setCustomDate(this.value)">
+                    </div>
+
+                    <div class="date-preview" id="datePreview">
+                        <span id="datePreviewText">No date selected yet</span>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-back" onclick="goStep('picture')">← Back</button>
+                        <button type="button" class="btn-next" onclick="goStep('email')">Continue <span>→</span></button>
+                    </div>
+                </div>
+
+                <!-- ── STEP: EMAIL ── -->
+                <div class="step-panel" id="panel-email">
+                    <div class="panel-header">
+                        <h2>Where shall we send it?</h2>
+                        <p>We'll email you when your capsule is ready to open. We never share your address.</p>
+                    </div>
+
+                    <div class="email-wrap">
+                        <div class="email-icon-wrap">📬</div>
+                        <input
+                            type="email"
+                            name="email"
+                            id="emailInput"
+                            class="email-input"
+                            placeholder="your@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="lock-summary" id="lockSummary">
+                        <div class="summary-row">
+                            <span>📅 Opens on</span>
+                            <strong id="summaryDate">—</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>✉ Letter</span>
+                            <strong id="summaryWords">0 words</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>🖼 Image</span>
+                            <strong id="summaryImage">None</strong>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="button" class="btn-back" onclick="goStep('date')">← Back</button>
+                        <button type="submit" class="btn-lock" id="lockBtn">
+                            🔒 Lock My Capsule
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── Stars ──
+const sc = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.classList.add('star');
+    const sz = Math.random() * 2 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--duration:${(Math.random()*3+2).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s;--brightness:${(Math.random()*0.5+0.2).toFixed(2)};`;
+    sc.appendChild(s);
+}
+
+// ── Today's date on paper ──
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+document.getElementById('paperDate').textContent =
+    `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+// Set min date for custom picker to tomorrow
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+document.getElementById('customDatePicker').min = tomorrow.toISOString().split('T')[0];
+
+// ── Step navigation ──
+function goStep(step) {
+    // Validate letter step
+    if (step !== 'letter') {
+        const letter = document.getElementById('letterText').value.trim();
+        if (!letter) { goStep('letter'); highlightError('letterText'); return; }
+    }
+    // Validate date step before email
+    if (step === 'email') {
+        const od = document.getElementById('openDateInput').value;
+        if (!od) { goStep('date'); return; }
+        updateSummary();
+    }
+
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById('panel-' + step).classList.add('active');
+    document.querySelector(`[data-step="${step}"]`).classList.add('active');
+
+    // Mark previous steps as done
+    const order = ['letter','picture','date','email'];
+    const idx = order.indexOf(step);
+    order.forEach((s, i) => {
+        const btn = document.querySelector(`[data-step="${s}"]`);
+        if (i < idx) btn.classList.add('done');
+        else btn.classList.remove('done');
+    });
+}
+
+function highlightError(id) {
+    const el = document.getElementById(id);
+    el.classList.add('error-shake');
+    el.focus();
+    setTimeout(() => el.classList.remove('error-shake'), 600);
+}
+
+// ── Word count ──
+document.getElementById('letterText').addEventListener('input', function() {
+    const words = this.value.trim().split(/\s+/).filter(w => w).length;
+    document.getElementById('charNum').textContent = words;
+    document.getElementById('summaryWords').textContent = words + ' words';
+});
+
+// ── Image upload ──
+const uploadZone = document.getElementById('uploadZone');
+const imageInput = document.getElementById('imageInput');
+
+imageInput.addEventListener('change', function() {
+    if (this.files && this.files[0]) showPreview(this.files[0]);
+});
+
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+    e.preventDefault(); uploadZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+        const dt = new DataTransfer(); dt.items.add(file);
+        imageInput.files = dt.files;
+        showPreview(file);
+    }
+});
+
+function showPreview(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('uploadPlaceholder').style.display = 'none';
+        document.getElementById('uploadPreview').style.display = 'flex';
+        document.getElementById('summaryImage').textContent = file.name;
+    };
+    reader.readAsDataURL(file);
+}
+function removeImage() {
+    imageInput.value = '';
+    document.getElementById('uploadPlaceholder').style.display = 'flex';
+    document.getElementById('uploadPreview').style.display = 'none';
+    document.getElementById('summaryImage').textContent = 'None';
+}
+
+// ── Date selection ──
+let activePill = null;
+function setDate(years, btn) {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() + years);
+    const iso = d.toISOString().split('T')[0];
+    document.getElementById('openDateInput').value = iso;
+    document.getElementById('customDateWrap').style.display = 'none';
+    updateDatePreview(d);
+    setPillActive(btn);
+}
+function toggleCustomDate(btn) {
+    document.getElementById('customDateWrap').style.display = 'block';
+    setPillActive(btn);
+}
+function setCustomDate(val) {
+    if (!val) return;
+    document.getElementById('openDateInput').value = val;
+    updateDatePreview(new Date(val + 'T00:00:00'));
+}
+function setPillActive(btn) {
+    document.querySelectorAll('.date-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+}
+function updateDatePreview(d) {
+    const str = d.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    document.getElementById('datePreviewText').textContent = '📅 ' + str;
+    document.getElementById('summaryDate').textContent = str;
+}
+
+// ── Summary ──
+function updateSummary() {
+    const words = document.getElementById('letterText').value.trim().split(/\s+/).filter(w=>w).length;
+    document.getElementById('summaryWords').textContent = words + ' words';
+    const img = imageInput.files && imageInput.files[0] ? imageInput.files[0].name : 'None';
+    document.getElementById('summaryImage').textContent = img;
+}
+
+// ── Lock button loading state ──
+document.getElementById('capsuleForm').addEventListener('submit', function() {
+    const btn = document.getElementById('lockBtn');
+    const email = document.getElementById('emailInput').value.trim();
+    const date  = document.getElementById('openDateInput').value;
+    if (!email || !date) return;
+    btn.textContent = '⏳ Sealing your capsule...';
+    btn.disabled = true;
+});
+</script>
+
+{% endblock %}

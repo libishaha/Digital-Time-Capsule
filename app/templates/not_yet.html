@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Not Yet — TimeCapsule{% endblock %}
+{% block content %}
+
+<div class="sky">
+    <div class="stars-layer" id="stars"></div>
+    <div class="moon"></div>
+    <div class="earth"></div>
+
+    <div class="success-box">
+        <div class="success-icon">🔒</div>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-size:38px;color:#F5C842;">
+            Not yet...
+        </h1>
+        <p style="color:rgba(240,237,230,0.7);font-size:15px;line-height:1.8;font-weight:300;">
+            Your capsule is still sealed. It opens on<br>
+            <strong style="color:#F5C842;">{{ open_date.strftime('%B %d, %Y') }}</strong>
+        </p>
+        <p style="color:rgba(240,237,230,0.4);font-size:13px;">
+            {{ days_left }} day{{ 's' if days_left != 1 else '' }} to go. 🌙
+        </p>
+        <a href="/" class="btn-home">← Back to Home</a>
+    </div>
+</div>
+
+<style>
+.success-box {
+    position:relative;z-index:10;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;
+    height:100vh;padding:0 20px 160px;gap:16px;
+}
+.success-icon { font-size:64px; }
+.btn-home {
+    margin-top:8px;padding:12px 32px;
+    background:transparent;color:rgba(245,200,66,0.8);
+    border:1px solid rgba(245,200,66,0.3);
+    border-radius:50px;text-decoration:none;
+    font-size:13px;letter-spacing:2px;
+    font-family:'Montserrat',sans-serif;transition:all 0.2s;
+}
+.btn-home:hover{background:rgba(245,200,66,0.1);border-color:#F5C842;color:#F5C842;}
+</style>
+
+<script>
+const sc=document.getElementById('stars');
+for(let i=0;i<120;i++){const s=document.createElement('div');s.classList.add('star');const sz=Math.random()*2+0.5;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*70}%;--duration:${(Math.random()*3+2).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s;--brightness:${(Math.random()*0.6+0.3).toFixed(2)};`;sc.appendChild(s);}
+</script>
+
+{% endblock %}

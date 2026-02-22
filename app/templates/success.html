@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Capsule Sealed — TimeCapsule{% endblock %}
+{% block content %}
+
+<div class="sky">
+    <div class="stars-layer" id="stars"></div>
+    <div class="moon"></div>
+    <div class="earth"></div>
+
+    <div class="success-box">
+        <div class="success-icon">🔒</div>
+        <h1>Your capsule is sealed.</h1>
+        <p class="success-sub">
+            It's locked away under the stars, safe and waiting.<br>
+            We've sent a confirmation to your email.
+        </p>
+        <div class="success-divider"></div>
+        <p class="success-hint">
+            On your chosen date, we'll send you a link to open it.<br>
+            Until then — let time do its work. 🌙
+        </p>
+        <a href="/" class="btn-home">← Back to Home</a>
+    </div>
+</div>
+
+<style>
+.success-box {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;
+    height: 100vh; padding: 0 20px 160px;
+    gap: 16px;
+}
+.success-icon {
+    font-size: 64px;
+    animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+.success-box h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; color: #F5C842;
+    animation: fadeUp 0.8s ease forwards; animation-delay: 0.2s; opacity: 0;
+}
+.success-sub {
+    font-size: 15px; color: rgba(240,237,230,0.7);
+    line-height: 1.8; font-weight: 300;
+    animation: fadeUp 0.8s ease forwards; animation-delay: 0.4s; opacity: 0;
+}
+.success-divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, #F5C842, transparent);
+    animation: fadeUp 0.8s ease forwards; animation-delay: 0.5s; opacity: 0;
+}
+.success-hint {
+    font-size: 14px; color: rgba(240,237,230,0.45);
+    line-height: 1.8; font-weight: 300;
+    animation: fadeUp 0.8s ease forwards; animation-delay: 0.6s; opacity: 0;
+}
+.btn-home {
+    margin-top: 8px; padding: 12px 32px;
+    background: transparent; color: rgba(245,200,66,0.8);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 50px; text-decoration: none;
+    font-size: 13px; letter-spacing: 2px;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.2s;
+    animation: fadeUp 0.8s ease forwards; animation-delay: 0.8s; opacity: 0;
+}
+.btn-home:hover { background: rgba(245,200,66,0.1); border-color: #F5C842; color: #F5C842; }
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+const sc = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div'); s.classList.add('star');
+    const sz = Math.random()*2+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*70}%;--duration:${(Math.random()*3+2).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s;--brightness:${(Math.random()*0.6+0.3).toFixed(2)};`;
+    sc.appendChild(s);
+}
+</script>
+
+{% endblock %}

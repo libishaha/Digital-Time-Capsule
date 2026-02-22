@@ -1,0 +1,27 @@
+# Secret credentials — NEVER upload this
+.env
+
+# Virtual environment — too large, not needed
+venv/
+
+# User uploaded images — personal data
+app/uploads/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+
+# Windows files
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
